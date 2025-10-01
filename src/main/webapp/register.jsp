@@ -15,7 +15,7 @@
             <div class="contact_form">
                 <div class="form_subtitle">create new account</div>
 
-                <form name="register" action="reg.do" method="post">
+                <form name="register" action="reg.ma" method="post">
                     <div class="form_row">
                         <label class="contact"><strong>Username:</strong></label>
                         <input name="username" type="text" class="contact_input" />
@@ -23,12 +23,12 @@
 
                     <div class="form_row">
                         <label class="contact"><strong>Password:</strong></label>
-                        <input name="password" type="text" class="contact_input" />
+                        <input name="password" type="password" class="contact_input" />
                     </div>
 
                     <div class="form_row">
                         <label class="contact"><strong>Email:</strong></label>
-                        <input name="email" type="password" class="contact_input" />
+                        <input name="email" type="text" class="contact_input" />
                     </div>
 
                     <div class="form_row">
@@ -43,7 +43,7 @@
 
                     <div class="form_row">
                         <label class="contact"><strong>Adrres:</strong></label>
-                        <input name="adrres" type="text" class="contact_input" />
+                        <input name="address" type="text" class="contact_input" />
                     </div>
 
                     <div class="form_row">
@@ -84,7 +84,7 @@
                 <div class="home_cart_content">
                     <span class="red">${sessionScope.username}</span>
                 </div>
-                <a href="cart.do?userid=${sessionScope.userid }" class="view_cart">view cart</a>
+                <a href="cart.ma?userid=${sessionScope.userid }" class="view_cart">view cart</a>
             </c:if>
         </div>
 
@@ -105,10 +105,10 @@
             <c:forEach items="${modelPets}" var="p">
                 <c:if test="${ p.getStatus().equals('promo')}">
                     <div class="new_prod_box">
-                        <a href="details.do?id=${p.getId()}">${p.getName()}</a>
+                        <a href="details.ma?id=${p.getId()}">${p.getName()}</a>
                         <div class="new_prod_bg">
                             <span class="new_icon"><img src="images/promo_icon.gif" alt="" title="" /></span>
-                            <a href="details.do?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
+                            <a href="details.ma?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
                         </div>
                     </div>
                 </c:if>
@@ -122,7 +122,7 @@
 
             <ul class="list">
                 <c:forEach items="${modelCategories}" var="p">
-                    <li><a href="category.do?id=${p.getId()}">${p.getNameCategory()}</a></li>
+                    <li><a href="category.ma?id=${p.getId()}">${p.getNameCategory()}</a></li>
                 </c:forEach>
             </ul>
         </div>

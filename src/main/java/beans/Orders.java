@@ -4,15 +4,17 @@ public class Orders {
 	 private int id;
 	    private int userId;
 	    private int petId;
+	    private int quantity;
 
 	    public Orders() {
 	    	super();
 	    }
 
-	    public Orders(int id, int userId, int petId) {
+	    public Orders(int id, int userId, int petId, int quantity) {
 	        this.id = id;
 	        this.userId = userId;
 	        this.petId = petId;
+	        this.quantity = quantity;
 	    }
 
 	    // Getters and setters
@@ -39,6 +41,13 @@ public class Orders {
 	    public void setPetId(int petId) {
 	        this.petId = petId;
 	    }
+	    public int getQuantity() {
+	        return quantity;
+	    }
+
+	    public void setQuantity(int quantity) {
+	        this.quantity = quantity;
+	    }
 
 	    @Override
 	    public String toString() {
@@ -46,6 +55,7 @@ public class Orders {
 	                "id=" + id +
 	                ", userId=" + userId +
 	                ", petId=" + petId +
+	                 ", quantity=" + quantity +
 	                '}';
 	    }
 }

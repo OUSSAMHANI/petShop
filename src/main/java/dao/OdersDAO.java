@@ -24,6 +24,7 @@ public class OdersDAO {
 	        order.setId(rs.getInt("id"));
 	        order.setUserId(rs.getInt("user_id"));
 	        order.setPetId(rs.getInt("pet_id"));
+	        order.setQuantity(rs.getInt("quantity"));
 
 	        orders.add(order);
 	      }
@@ -34,14 +35,44 @@ public class OdersDAO {
 	    }
 	    return orders;
 	  }
+	  
+	  // Récupère les commandes pour un utilisateur spécifique
+	    public List<Orders> fetchOrdersByUserId(int userId) throws SQLException {
+	        List<Orders> orders = new ArrayList<>();
+	        Connection connection = ConnectionBD.getConnection();
+	        
+	        String query = "SELECT * FROM orders WHERE user_id = ?";
+	        
+	        try (PreparedStatement ps = connection.prepareStatement(query)) {
+	            ps.setInt(1, userId);
+	            try (ResultSet rs = ps.executeQuery()) {
+	                while (rs.next()) {
+	                    Orders order = new Orders();
+	                    order.setId(rs.getInt("id"));
+	                    order.setUserId(rs.getInt("user_id"));
+	                    order.setPetId(rs.getInt("pet_id"));
+	                    order.setQuantity(rs.getInt("quantity"));
+	                    orders.add(order);
+	                }
+	            }
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	        } finally {
+	            connection.close();
+	        }
+	        
+	        return orders;
+	    }
 
-	  public void addOrder(int userId, int petId) throws SQLException {
+
+	  public void addOrder(int userId, int petId,int quantity) throws SQLException {
 	    Connection connection = ConnectionBD.getConnection();
 	    try {
-	      PreparedStatement ps = connection.prepareStatement("INSERT INTO orders (user_id, pet_id) VALUES (?, ?)");
+	      PreparedStatement ps = connection.prepareStatement("INSERT INTO orders (user_id, pet_id,quantity) VALUES (?, ?,?)");
 
 	      ps.setInt(1, userId);
 	      ps.setInt(2, petId);
+	      ps.setInt(3, quantity);
 
 	      ps.executeUpdate();
 	      

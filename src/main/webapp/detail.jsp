@@ -3,7 +3,7 @@
 
 <div class="center_content">
     <div class="left_content">
-        <div class="crumb_nav"><a href="index.do">home</a> &gt;&gt; ${pet_selected.getName()}</div>
+        <div class="crumb_nav"><a href="index.ma">home</a> &gt;&gt; ${pet_selected.getName()}</div>
         <div class="title">
             <span class="title_icon"><img src="images/bullet1.gif" alt="" title="" /></span>Product name
         </div>
@@ -27,14 +27,30 @@
                         <span class="colors"><img src="images/color2.gif" alt="" title="" border="0" /></span>
                         <span class="colors"><img src="images/color3.gif" alt="" title="" border="0" /></span>
                     </div>
+                  
 
                     <c:if test="${ !empty sessionScope.userid }">
-                        <a href="order.do?userid=${sessionScope.userid}&pet_id=${pet_selected.getId()}" class="more"><img src="images/order_now.gif" alt="" title="" border="0" /></a>
-                    </c:if>
-
-                    <c:if test="${ empty sessionScope.userid }">
-                        <a href="myaccount.do" class="more"><img src="images/order_now.gif" alt="" title="" border="0" /></a>
-                    </c:if>
+    
+					    <form action="order.ma" method="get">
+					        <div class="price">
+					            <strong>QUANTITY:</strong>
+					            <input type="number" id="quantity" name="quantity" value="1" min="1" style="width: 50px;" />
+					        </div>
+					
+					        <input type="hidden" name="userid" value="${sessionScope.userid}" />
+					        <input type="hidden" name="pet_id" value="${pet_selected.getId()}" />
+					
+					        <!-- Bouton pour soumettre le formulaire -->
+					        <button type="submit" class="more">
+					            <img src="images/order_now.gif" alt="" title="" border="0" />
+					        </button>
+					    </form>
+					</c:if>
+					
+					<c:if test="${ empty sessionScope.userid }">
+					    <a href="myaccount.ma" class="more"><img src="images/order_now.gif" alt="" title="" border="0" /></a>
+					</c:if>
+                    
 
                     <div class="clear"></div>
                 </div>
@@ -94,7 +110,7 @@
                 <div class="home_cart_content">
                     <span class="red">${sessionScope.username}</span>
                 </div>
-                <a href="cart.do?userid=${sessionScope.userid }" class="view_cart">view cart</a>
+                <a href="cart.ma?userid=${sessionScope.userid }" class="view_cart">view cart</a>
             </c:if>
         </div>
 
@@ -116,10 +132,10 @@
             <c:forEach items="${modelPets}" var="p">
                 <c:if test="${ p.getStatus().equals('promo')}">
                     <div class="new_prod_box">
-                        <a href="details.do?id=${p.getId()}">${p.getName()}</a>
+                        <a href="details.ma?id=${p.getId()}">${p.getName()}</a>
                         <div class="new_prod_bg">
                             <span class="new_icon"><img src="images/promo_icon.gif" alt="" title="" /></span>
-                            <a href="details.do?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
+                            <a href="details.ma?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
                         </div>
                     </div>
                 </c:if>
@@ -161,8 +177,10 @@
 
 </body>
 <script type="text/javascript">
+
     var tabber1 = new Yetii({
         id: "demo",
     });
+   
 </script>
 </html>

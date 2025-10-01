@@ -13,9 +13,9 @@
         <div class="new_products">
             <c:forEach items="${modelPets}" var="p">
                 <div class="new_prod_box">
-                    <a href="details.do?id=${p.getId()}">${p.getName()}</a>
+                    <a href="details.ma?id=${p.getId()}">${p.getName()}</a>
                     <div class="new_prod_bg">
-                        <a href="details.do?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
+                        <a href="details.ma?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
                     </div>
                 </div>
             </c:forEach>
@@ -52,7 +52,7 @@
                 <div class="home_cart_content">
                     <span class="red">${sessionScope.username}</span>
                 </div>
-                <a href="cart.do?userid=${sessionScope.userid }" class="view_cart">view cart</a>
+                <a href="cart.ma?userid=${sessionScope.userid }" class="view_cart">view cart</a>
             </c:if>
         </div>
 
@@ -73,10 +73,10 @@
             <c:forEach items="${modelPets}" var="p">
                 <c:if test="${ p.getStatus().equals('promo')}">
                     <div class="new_prod_box">
-                        <a href="details.do?id=${p.getId()}">${p.getName()}</a>
+                        <a href="details.ma?id=${p.getId()}">${p.getName()}</a>
                         <div class="new_prod_bg">
                             <span class="new_icon"><img src="images/promo_icon.gif" alt="" title="" /></span>
-                            <a href="details.do?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
+                            <a href="details.ma?id=${p.getId()}"><img src="images/${p.getImages()}" alt="" title="" class="thumb" border="0" /></a>
                         </div>
                     </div>
                 </c:if>
@@ -90,7 +90,7 @@
 
             <ul class="list">
                 <c:forEach items="${modelCategories}" var="p">
-                    <li><a href="category.do?id=${p.getId()}">${p.getNameCategory()}</a></li>
+                    <li><a href="category.ma?id=${p.getId()}">${p.getNameCategory()}</a></li>
                 </c:forEach>
             </ul>
         </div>

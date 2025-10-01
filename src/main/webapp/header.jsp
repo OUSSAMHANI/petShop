@@ -16,16 +16,16 @@
        		<div class="logo"><a href="index.html"><img src="images/logo.gif" alt="" title="" border="0" /></a></div>            
         <div id="menu">
             <ul>                                                                       
-            <li><a href="index.do">home</a></li>
-            <li><a href="about.do">about us</a></li>
-            <li><a href="pets.do">pets</a></li>
-            <li><a href="specials.do">specials pets </a></li>
+            <li><a href="index.ma">home</a></li>
+            <li><a href="about.ma">about us</a></li>
+            <li><a href="pets.ma">pets</a></li>
+            <li><a href="specials.ma">specials pets </a></li>
             
          
            
              <c:if test="${ empty sessionScope.userid }">
-            	<li><a href="myaccount.do">my accout</a></li>
-	            <li><a href="register.do">register</a></li>
+            	<li><a href="myaccount.ma">my accout</a></li>
+	            <li><a href="register.ma">register</a></li>
             </c:if>
  	
           
@@ -34,12 +34,12 @@
             
            
             
-            <li><a href="contact.do">contact</a></li>
+            <li><a href="contact.ma">contact</a></li>
             
             	 <c:if test="${ !empty sessionScope.userid }">
-            	 	              <li><a href="cart.do?userid=${sessionScope.userid }">prices</a></li>    
+            	 	              <li><a href="cart.ma?userid=${sessionScope.userid }">prices</a></li>    
             	 
-            	  <li> <a href="logout.do">logout</a>
+            	  <li> <a href="logout.ma">logout</a>
             	   </c:if>
            
             </ul>

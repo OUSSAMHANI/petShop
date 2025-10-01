@@ -10,7 +10,9 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import beans.Orders;
 import beans.Pet;
@@ -72,16 +74,16 @@ public class traitement extends HttpServlet {
         HttpSession session = request.getSession();
 
         switch (path) {
-            case "/index.do":
+            case "/index.ma":
                 request.getRequestDispatcher("home.jsp").forward(request, response);
                 break;
-            case "/about.do":
+            case "/about.ma":
                 request.getRequestDispatcher("about.jsp").forward(request, response);
                 break;
-            case "/register.do":
+            case "/register.ma":
                 request.getRequestDispatcher("register.jsp").forward(request, response);
                 break;
-            case "/reg.do":
+            case "/reg.ma":
                 if ("POST".equalsIgnoreCase(request.getMethod())) {
                     String name = request.getParameter("username");
                     String passwd = request.getParameter("password");
@@ -116,10 +118,10 @@ public class traitement extends HttpServlet {
                     request.getRequestDispatcher("home.jsp").forward(request, response);
                 }
                 break;
-            case "/myaccount.do":
+            case "/myaccount.ma":
                 request.getRequestDispatcher("login.jsp").forward(request, response);
                 break;
-            case "/login.do":
+            case "/login.ma":
                 if ("POST".equalsIgnoreCase(request.getMethod())) {
                     String name = request.getParameter("username");
                     String passwd = request.getParameter("password");
@@ -140,24 +142,24 @@ public class traitement extends HttpServlet {
 						}
                         request.getRequestDispatcher("home.jsp").forward(request, response);
                     } else {
-                        request.getRequestDispatcher("myaccount.do").forward(request, response);
+                        request.getRequestDispatcher("myaccount.ma").forward(request, response);
                     }
                 }
                 break;
-            case "/specials.do":
+            case "/specials.ma":
                 request.getRequestDispatcher("specials.jsp").forward(request, response);
                 break;
-            case "/pets.do":
+            case "/pets.ma":
                 request.getRequestDispatcher("pets.jsp").forward(request, response);
                 break;
-            case "/contact.do":
+            case "/contact.ma":
                 request.getRequestDispatcher("contact.jsp").forward(request, response);
                 break;
-            case "/logout.do":
+            case "/logout.ma":
                 session.invalidate();
                 request.getRequestDispatcher("home.jsp").forward(request, response);
                 break;
-            case "/details.do":
+            case "/details.ma":
                 int petId = Integer.parseInt(request.getParameter("id"));
                 for (Pet pet : pets) {
                     if (pet.getId() == petId) {
@@ -167,7 +169,7 @@ public class traitement extends HttpServlet {
                 }
                 request.getRequestDispatcher("detail.jsp").forward(request, response);
                 break;
-            case "/category.do":
+            case "/category.ma":
                 int categoryId = Integer.parseInt(request.getParameter("id"));
                 List<Pet> petsInCategory = new ArrayList<>();
                 for (Pet pet : pets) {
@@ -178,46 +180,54 @@ public class traitement extends HttpServlet {
                 request.setAttribute("cat_selected", petsInCategory);
                 request.getRequestDispatcher("category.jsp").forward(request, response);
                 break;
-            case "/order.do":
+            case "/order.ma":
                 int userId = Integer.parseInt(request.getParameter("userid"));
                 int orderedPetId = Integer.parseInt(request.getParameter("pet_id"));
+                int quantity = Integer.parseInt(request.getParameter("quantity"));
 			try {
-				metierOrder.addOrder(userId, orderedPetId);
+				metierOrder.addOrder(userId, orderedPetId,quantity);
 			} catch (SQLException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
                 request.getRequestDispatcher("home.jsp").forward(request, response);
                 break;
-            case "/cart.do":
+            case "/cart.ma":
                 double total = 0;
-			List<Orders> orders = null;
-			try {
-				orders = metierOrder.fetchAllOrders();
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-                List<Pet> petsInCart = new ArrayList<>();
                 int cartUserId = Integer.parseInt(request.getParameter("userid"));
-                for (Orders order : orders) {
-                    if (order.getUserId() == cartUserId) {
-                        for (Pet pet : pets) {
-                            if (pet.getId() == order.getPetId()) {
-                                petsInCart.add(pet);
-                                total += pet.getPrice();
-                            }
+
+                List<Orders> orders = new ArrayList<>();
+                try {
+                    orders = metierOrder.fetchOrdersByUserId(cartUserId); // Filtrer dès la base de données
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+
+                Map<Pet, Integer> cartItems = new LinkedHashMap<>(); 
+
+                try {
+                    for (Orders order : orders) {
+                        Pet pet = metierPet.findPetById(order.getPetId()); // Récupérer le pet par ID
+                        if (pet != null) {
+                            int quantity1 = order.getQuantity();
+                            cartItems.put(pet, quantity1); // Stocker chaque pet avec sa quantité
+
+                            // Calcul du total
+                            total += pet.getPrice() * quantity1;
                         }
                     }
+                } catch (SQLException e) {
+                    e.printStackTrace();
                 }
-                request.setAttribute("total", String.format("%.2f", total));
-                request.setAttribute("pet_order", petsInCart);
+
+                request.setAttribute("total", String.format("%.2f", total)); // Total formaté
+                request.setAttribute("cartItems", cartItems); // Envoi des produits + quantité
                 request.getRequestDispatcher("cart.jsp").forward(request, response);
                 break;
+
             default:
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
-        }
-    }
+        }}
 
     /**
      * Handles POST requests.
